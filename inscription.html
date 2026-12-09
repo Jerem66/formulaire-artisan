@@ -287,6 +287,19 @@ input.err {
     </div>
   </div>
 
+  <!-- Rapport d'activité -->
+  <div class="section">
+    <h2>Rapport d'activité</h2>
+    <div class="champ">
+      <label>À quelle fréquence souhaitez-vous recevoir votre compte-rendu d'activité ? <span class="req">*</span></label>
+      <div class="radios">
+        <label class="radio-item"><input type="radio" name="reporting_frequence" value="mensuelle" checked> Chaque mois</label>
+        <label class="radio-item"><input type="radio" name="reporting_frequence" value="trimestrielle"> Chaque trimestre</label>
+        <label class="radio-item"><input type="radio" name="reporting_frequence" value="a_la_demande"> Seulement quand je le demande</label>
+      </div>
+    </div>
+  </div>
+
   <button class="btn-gen" onclick="envoyer()">Envoyer mon inscription →</button>
 
   <p class="note-bas">
@@ -394,6 +407,9 @@ function envoyer() {
     conditions = condEl.value === '__autre__' ? (v('cond_autre_detail') || null) : condEl.value;
   }
 
+  var reportingEl = document.querySelector('input[name="reporting_frequence"]:checked');
+  var reportingFrequence = reportingEl ? reportingEl.value : 'mensuelle';
+
   var data = {
     type: 'inscription_artisan',
     identite: {
@@ -416,7 +432,8 @@ function envoyer() {
     qualifications:            quals.length > 0 ? quals : [],
     qualification_autre_detail: autreDetail,
     mode_reglement:             modes.length > 0 ? modes : [],
-    conditions_reglement:       conditions
+    conditions_reglement:       conditions,
+    reporting: { frequence: reportingFrequence }
   };
 
   var json = JSON.stringify(data, null, 2);
